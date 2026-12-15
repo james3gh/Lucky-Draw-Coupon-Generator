@@ -3,5 +3,5 @@ window.LUCKY_DRAW_CONFIG = Object.freeze({
   apiUrl: "",
   eventName: "Your Event Name",
   maxCoupons: 300,
-  requiredWinners: 20
+  requiredWinners: 5
 });

@@ -1,8 +1,21 @@
+# Dependencies
 node_modules/
+
+# Firebase
 .firebase/
 .firebaserc
+
+# Cloudflare Wrangler
+.wrangler/
+worker/.wrangler/
+
+# Environment files
 .env
 .env.*
 !.env.example
+
+# macOS
 .DS_Store
+
+# Logs
 *.log
