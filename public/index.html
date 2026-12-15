@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUCKY DRAW EVENT | Lucky Draw</title>
+
+  <style>
+    :root {
+      --green: #123d30;
+      --dark: #0b2b22;
+      --gold: #d9b66d;
+      --cream: #fffaf0;
+      --red: #a53d36;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 10% 10%, #28604a 0, transparent 30%),
+        radial-gradient(circle at 90% 90%, #5b3027 0, transparent 30%),
+        linear-gradient(135deg, #091e19, #164434 55%, #102b24);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .card {
+      background: rgba(255,250,240,.97);
+      color: #20352c;
+      border-radius: 22px;
+      padding: 35px 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      border: 2px solid var(--gold);
+      text-align: center;
+    }
+
+    .top-icon {
+      font-size: 43px;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow {
+      color: #96743a;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: var(--green);
+      font-family: Georgia, serif;
+      font-size: 30px;
+      line-height: 1.2;
+      margin: 12px 0;
+    }
+
+    .subtitle {
+      color: #66746b;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .divider {
+      width: 65px;
+      height: 3px;
+      background: var(--gold);
+      margin: 22px auto;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 7px;
+      color: #294438;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid #d8d6c9;
+      border-radius: 9px;
+      padding: 13px;
+      font-size: 15px;
+      background: white;
+      color: #263b30;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #9c8149;
+      box-shadow: 0 0 0 2px rgba(217,182,109,.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 9px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .primary {
+      background: var(--green);
+      color: white;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .primary:hover:not(:disabled) {
+      background: #1c5943;
+    }
+
+    .secondary {
+      background: transparent;
+      color: var(--green);
+      border: 1px solid #9c8149;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    .message {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .error {
+      background: #fcebea;
+      color: #9c3029;
+      display: block;
+    }
+
+    .success {
+      background: #e7f4e9;
+      color: #27643c;
+      display: block;
+    }
+
+    .coupon-number {
+      font-family: Georgia, serif;
+      font-size: 58px;
+      font-weight: bold;
+      color: #a47b35;
+      letter-spacing: 8px;
+      margin: 22px 0;
+    }
+
+    .success-name {
+      color: #315640;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .download {
+      background: var(--red);
+      color: white;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .download:hover { background: #87332d; }
+
+    .footer {
+      color: rgba(255,255,255,.75);
+      font-size: 11px;
+      text-align: center;
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #7a8179;
+      line-height: 1.6;
+      margin-top: 18px;
+    }
+
+    @media(max-width:480px) {
+      .card { padding: 28px 20px; }
+      h1 { font-size: 26px; }
+      .coupon-number { font-size: 48px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <section class="card">
+
+      <div class="top-icon">🎄</div>
+      <div class="eyebrow">LUCKY DRAW EVENT</div>
+
+      <h1>Lucky Draw</h1>
+
+      <p class="subtitle">
+        Celebrate the joy of Christmas and stand a chance to win!
+        Register below to receive your lucky draw coupon.
+      </p>
+
+      <div class="divider"></div>
+
+      <!-- REGISTRATION FORM -->
+      <section id="formSection">
+
+        <h2 style="font-family:Georgia;color:#123d30;font-size:21px">
+          Registration Details
+        </h2>
+
+        <form id="registrationForm">
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input
+              id="fullName"
+              type="text"
+              maxlength="100"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="courseName">Course Name</label>
+            <input
+              id="courseName"
+              type="text"
+              maxlength="100"
+              placeholder="Enter your course name"
+              required
+            >
+          </div>
+
+          <button class="primary" id="submitButton" type="submit">
+            Submit Registration
+          </button>
+
+        </form>
+
+        <div id="formMessage" class="message"></div>
+
+        <div class="divider"></div>
+
+      </section>
+
+      <!-- SUCCESS SECTION -->
+      <section id="successSection" class="hidden">
+
+        <div style="font-size:45px">🎉</div>
+
+        <h2 style="font-family:Georgia;color:#123d30">
+          Registration Successful!
+        </h2>
+
+        <p class="subtitle">
+          Your Lucky Draw coupon has been generated.
+        </p>
+
+        <div class="divider"></div>
+
+        <p style="font-size:13px;color:#7b755f;font-weight:bold">
+          YOUR COUPON NUMBER
+        </p>
+
+        <div class="coupon-number" id="couponNumber"></div>
+
+        <div class="success-name">
+          <strong id="successName"></strong><br>
+          Course: <span id="successCourseName"></span>
+        </div>
+
+        <button class="download" id="downloadButton">
+          ⬇ Download Coupon (PNG)
+        </button>
+
+        <p class="note">
+          Please save your coupon safely. You may need to show it
+          during the lucky draw.
+        </p>
+
+      </section>
+
+    </section>
+
+    <div class="footer">
+      LUCKY DRAW EVENT<br>
+      Wishing you a joyful Christmas!
+    </div>
+  </main>
+
+<script src="config.js"></script>
+<script>
+  const API_URL = window.LUCKY_DRAW_CONFIG?.apiUrl || "";
+
+  if (!API_URL) console.error("Set deployment configuration before publishing.");
+
+  let registeredName = "";
+  let registeredCourseName = "";
+  let registeredCoupon = "";
+
+  const formSection = document.getElementById("formSection");
+  const successSection = document.getElementById("successSection");
+
+  function showMessage(elementId, message, type) {
+    const el = document.getElementById(elementId);
+    el.textContent = message;
+    el.className = "message " + type;
+  }
+
+  function clearMessage(elementId) {
+    const el = document.getElementById(elementId);
+    el.textContent = "";
+    el.className = "message";
+  }
+
+  async function sendRequest(action, payload) {
+
+    if (!API_URL) throw new Error("The registration service is not configured.");
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=UTF-8"
+      },
+      body: JSON.stringify({
+        action: action,
+        payload: payload
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Server communication failed.");
+    }
+
+    return await response.json();
+  }
+
+
+  /* REGISTRATION */
+  document.getElementById("registrationForm")
+    .addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+      clearMessage("formMessage");
+
+      const name =
+        document.getElementById("fullName").value.trim();
+
+      const courseName =
+        document.getElementById("courseName").value.trim();
+
+      if (!name || !courseName) {
+        showMessage(
+          "formMessage",
+          "Please complete every field.",
+          "error"
+        );
+        return;
+      }
+
+      const button = document.getElementById("submitButton");
+
+      button.disabled = true;
+      button.textContent = "Submitting...";
+
+      try {
+
+        const result = await sendRequest("register", {
+          name: name,
+          courseName: courseName
+        });
+
+        if (!result.success) {
+          showMessage(
+            "formMessage",
+            result.message || "Registration could not be completed.",
+            "error"
+          );
+
+          button.disabled = false;
+          button.textContent = "Submit Registration";
+          return;
+        }
+
+        displayCoupon(result);
+
+      } catch (error) {
+
+        showMessage(
+          "formMessage",
+          "Unable to reach the registration server. Please try again. If you think your registration may have gone through, contact the event organisers before submitting again.",
+          "error"
+        );
+
+        button.disabled = false;
+        button.textContent = "Submit Registration";
+      }
+    });
+
+
+  /* DISPLAY COUPON */
+  function displayCoupon(result) {
+
+    registeredName = result.name;
+    registeredCourseName = result.courseName;
+    registeredCoupon = result.coupon;
+
+    document.getElementById("couponNumber").textContent =
+      registeredCoupon;
+
+    document.getElementById("successName").textContent =
+      registeredName;
+
+    document.getElementById("successCourseName").textContent =
+      registeredCourseName;
+
+    formSection.classList.add("hidden");
+    successSection.classList.remove("hidden");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+
+  /* COUPON PNG DOWNLOAD */
+  document.getElementById("downloadButton")
+    .addEventListener("click", downloadCoupon);
+
+  function downloadCoupon() {
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = 1200;
+    canvas.height = 750;
+
+    const ctx = canvas.getContext("2d");
+
+    const gradient = ctx.createLinearGradient(0, 0, 1200, 750);
+
+    gradient.addColorStop(0, "#0b2b22");
+    gradient.addColorStop(1, "#1d5940");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 1200, 750);
+
+    ctx.strokeStyle = "#d9b66d";
+    ctx.lineWidth = 14;
+    ctx.strokeRect(25, 25, 1150, 700);
+
+    ctx.strokeStyle = "#d9b66d";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(43, 43, 1114, 664);
+
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#e7cf94";
+    ctx.font = "bold 35px Georgia";
+    ctx.fillText("LUCKY DRAW EVENT", 600, 125);
+
+    ctx.fillStyle = "#fffaf0";
+    ctx.font = "bold 64px Georgia";
+    ctx.fillText("CHRISTMAS LUCKY DRAW", 600, 220);
+
+    ctx.fillStyle = "#d9b66d";
+    ctx.font = "bold 27px Arial";
+    ctx.fillText("YOUR COUPON NUMBER", 600, 310);
+
+    ctx.fillStyle = "#fffaf0";
+    ctx.font = "bold 115px Georgia";
+    ctx.fillText(registeredCoupon, 600, 445);
+
+    ctx.fillStyle = "#fffaf0";
+    ctx.font = "bold 32px Arial";
+    ctx.fillText(registeredName, 600, 525);
+
+    ctx.fillStyle = "#e7cf94";
+    ctx.font = "27px Arial";
+    ctx.fillText(
+      "Course: " + registeredCourseName,
+      600,
+      580
+    );
+
+    ctx.fillStyle = "#d9b66d";
+    ctx.font = "bold 32px Georgia";
+    ctx.fillText("GOOD LUCK!", 600, 655);
+
+    const link = document.createElement("a");
+
+    link.download =
+      "Pre-Christmas-2026-Coupon-" + registeredCoupon + ".png";
+
+    link.href = canvas.toDataURL("image/png");
+
+    link.click();
+  }
+</script>
+</body>
+</html>

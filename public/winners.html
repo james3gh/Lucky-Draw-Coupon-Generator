@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Christmas 2026 | Lucky Draw</title>
+
+<style>
+:root {
+  --green: #123d30;
+  --dark: #0b2b22;
+  --gold: #d9b66d;
+  --cream: #fffaf0;
+  --red: #a53d36;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--cream);
+  background: linear-gradient(135deg,#091e19,#164434 55%,#102b24);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 760px;
+}
+
+.card {
+  background: var(--cream);
+  color: #20352c;
+  border-radius: 22px;
+  padding: 35px 30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  border: 2px solid var(--gold);
+  text-align: center;
+}
+
+.top-icon { font-size: 45px; }
+
+.eyebrow {
+  color: #96743a;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+h1 {
+  color: var(--green);
+  font-family: Georgia,serif;
+  font-size: clamp(27px,5vw,38px);
+  margin: 12px 0;
+}
+
+.subtitle {
+  color: #66746b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.divider {
+  width: 65px;
+  height: 3px;
+  background: var(--gold);
+  margin: 24px auto;
+}
+
+.login-section {
+  max-width: 370px;
+  margin: auto;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #d8d6c9;
+  border-radius: 9px;
+  padding: 14px;
+  font-size: 16px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  padding: 15px 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--green);
+  color: white;
+  width: 100%;
+}
+
+.present-btn {
+  background: #287d4c;
+  color: white;
+  flex: 1;
+}
+
+.absent-btn {
+  background: var(--red);
+  color: white;
+  flex: 1;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.message {
+  margin-top: 17px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  display: none;
+}
+
+.error {
+  background: #fcebea;
+  color: #9c3029;
+  display: block;
+}
+
+.info {
+  background: #e7f4e9;
+  color: #27643c;
+  display: block;
+}
+
+.draw-section { margin-top: 25px; }
+
+.counter {
+  color: #96743a;
+  font-weight: bold;
+  font-size: 19px;
+  margin: 25px 0 15px;
+}
+
+.coupon-box {
+  background: linear-gradient(135deg,#123d30,#1d5940);
+  color: white;
+  border: 3px solid var(--gold);
+  border-radius: 17px;
+  padding: 28px 15px;
+  margin: 20px auto;
+  max-width: 520px;
+}
+
+.coupon-label {
+  color: #e7cf94;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.coupon-code {
+  font-family: Georgia,serif;
+  font-size: clamp(65px,13vw,100px);
+  font-weight: bold;
+  letter-spacing: 12px;
+  margin: 18px 0;
+  animation: reveal .45s ease-out;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: scale(.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.question {
+  color: #f5dfae;
+  font-size: 14px;
+}
+
+.winners-section { margin-top: 35px; }
+
+.winners-section h2 {
+  font-family: Georgia,serif;
+  color: var(--green);
+  font-size: 22px;
+}
+
+.winner-list {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.winner-code {
+  background: #e8d29b;
+  color: #173b2b;
+  border: 1px solid #c6a85f;
+  border-radius: 9px;
+  padding: 15px 4px;
+  font-family: Georgia,serif;
+  font-size: clamp(17px,3vw,25px);
+  font-weight: bold;
+}
+
+.winner-placeholder {
+  background: #eeeae0;
+  color: #aaa18e;
+  border: 1px dashed #c8c0af;
+}
+
+.completed {
+  background: #e7f4e9;
+  border: 1px solid #9bc9a5;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 25px;
+  color: #27643c;
+}
+
+.completed h2 {
+  font-family: Georgia,serif;
+  margin-top: 0;
+}
+
+.hidden { display: none !important; }
+
+.note {
+  color: #777d75;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+.footer {
+  color: rgba(255,255,255,.75);
+  font-size: 11px;
+  text-align: center;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+@media(max-width:550px) {
+  .card { padding: 28px 18px; }
+  .winner-list { grid-template-columns: repeat(3,1fr); }
+  .button-row { flex-direction: column; }
+  .coupon-code { letter-spacing: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+<section class="card">
+
+<div class="top-icon">🎄</div>
+<div class="eyebrow">LUCKY DRAW EVENT</div>
+<h1>Christmas Lucky Draw</h1>
+<p class="subtitle">A simple and transparent lucky draw.</p>
+
+<div class="divider"></div>
+
+<section id="loginSection" class="login-section">
+
+<h2 style="font-family:Georgia;color:#123d30">
+Organiser Access
+</h2>
+
+<p class="subtitle">
+Enter the organiser PIN to start or resume the draw.
+</p>
+
+<form id="loginForm">
+
+<label for="adminPin">Organiser PIN</label>
+
+<input
+  id="adminPin"
+  type="password"
+  placeholder="Enter organiser PIN"
+  autocomplete="off"
+  required
+>
+
+<button type="submit" class="primary" id="startButton">
+START / RESUME DRAW
+</button>
+
+</form>
+</section>
+
+<section id="drawSection" class="draw-section hidden">
+
+<div class="counter" id="counter">
+Confirmed Winners: 0 / 20
+</div>
+
+<div class="coupon-box" id="couponBox">
+
+<div class="coupon-label">SELECTED COUPON NUMBER</div>
+
+<div class="coupon-code" id="couponCode">----</div>
+
+<div class="question">
+Is the participant holding this coupon present?
+</div>
+
+</div>
+
+<div id="decisionButtons" class="button-row">
+
+<button class="present-btn" id="presentButton" type="button">
+✓ PARTICIPANT PRESENT
+</button>
+
+<button class="absent-btn" id="absentButton" type="button">
+✕ PARTICIPANT ABSENT
+</button>
+
+</div>
+
+<div id="completedSection" class="completed hidden">
+<h2>🎉 Draw Completed!</h2>
+<p>All required winners have been confirmed.</p>
+</div>
+
+<div class="winners-section">
+<h2>Confirmed Lucky Winners</h2>
+<p class="subtitle">Confirmed coupon numbers</p>
+<div class="winner-list" id="winnerList"></div>
+</div>
+
+<p class="note">
+Each coupon is drawn only once. Coupons marked absent
+cannot be selected again.
+</p>
+
+</section>
+
+<div id="message" class="message"></div>
+
+</section>
+
+<div class="footer">
+Pre-Christmas 2026<br>
+Wishing you a joyful Christmas!
+</div>
+</main>
+
+<script src="config.js"></script>
+<script>
+
+// Worker URL is generated from the deployment environment.
+const API_URL = window.LUCKY_DRAW_CONFIG?.apiUrl || "";
+
+const TARGET_WINNERS = Number(window.LUCKY_DRAW_CONFIG?.requiredWinners || 20);
+
+let adminPin = "";
+let currentCoupon = "";
+let currentDrawRow = null;
+let confirmedWinnerCoupons = [];
+let busy = false;
+
+
+// MESSAGE DISPLAY
+
+function showMessage(message, type = "info") {
+  const element = document.getElementById("message");
+  element.textContent = message;
+  element.className = "message " + type;
+}
+
+function clearMessage() {
+  const element = document.getElementById("message");
+  element.textContent = "";
+  element.className = "message";
+}
+
+
+// API REQUEST
+
+async function callApi(action, extra = {}) {
+
+  if (!API_URL) throw new Error("The draw service is not configured.");
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=UTF-8"
+    },
+    body: JSON.stringify({
+      action: action,
+      pin: adminPin,
+      ...extra
+    })
+  });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch (error) {
+    throw new Error("Invalid server response. Check your backend.");
+  }
+
+  if (!response.ok || !data.success) {
+    throw new Error(
+      data.message || data.error || "Request failed."
+    );
+  }
+
+  return data;
+}
+
+
+// LOADING STATE
+
+function setBusy(value) {
+  busy = value;
+
+  document.getElementById("startButton").disabled = value;
+  document.getElementById("presentButton").disabled = value;
+  document.getElementById("absentButton").disabled = value;
+}
+
+
+// LOGIN AND RESUME
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  if (busy) return;
+
+  clearMessage();
+
+  adminPin =
+    document.getElementById("adminPin").value.trim();
+
+  if (!adminPin) {
+    showMessage("Please enter the organiser PIN.", "error");
+    return;
+  }
+
+  setBusy(true);
+  showMessage("Connecting to the lucky draw system...");
+
+  try {
+
+    // Read saved draw state first.
+    const status = await callApi("drawStatus");
+
+    // Retrieve the already confirmed coupon numbers.
+    confirmedWinnerCoupons = Array.isArray(status.winnerCoupons)
+      ? status.winnerCoupons.map(code => String(code))
+      : [];
+
+    document.getElementById("loginSection")
+      .classList.add("hidden");
+
+    document.getElementById("drawSection")
+      .classList.remove("hidden");
+
+    if (status.completed) {
+
+      renderCompleted(status.winners);
+
+    } else if (status.pending) {
+
+      // Resume the coupon already selected.
+      currentCoupon = status.pending.coupon;
+      currentDrawRow = status.pending.drawRow;
+
+      renderCurrentCoupon(
+        currentCoupon,
+        status.winners
+      );
+
+    } else {
+
+      // No pending coupon: select the first/next coupon.
+      await drawNext();
+
+    }
+
+  } catch (error) {
+
+    adminPin = "";
+    showMessage(error.message, "error");
+
+  } finally {
+
+    setBusy(false);
+
+  }
+
+});
+
+
+// SELECT NEXT COUPON
+
+async function drawNext() {
+
+  const data = await callApi("drawNext");
+
+  if (data.completed) {
+    renderCompleted(data.winners || 0);
+    return;
+  }
+
+  currentCoupon = data.coupon || "";
+  currentDrawRow = data.drawRow || null;
+
+  if (!currentCoupon || !currentDrawRow) {
+    throw new Error("No coupon was returned by the draw system.");
+  }
+
+  renderCurrentCoupon(
+    currentCoupon,
+    data.winners || 0
+  );
+
+}
+
+
+// MARK PRESENT OR ABSENT
+
+async function markParticipant(result) {
+
+  if (busy || !currentCoupon || !currentDrawRow) return;
+
+  setBusy(true);
+  clearMessage();
+
+  showMessage(
+    result === "Present"
+      ? "Confirming winner..."
+      : "Recording participant absence..."
+  );
+
+  try {
+
+    await callApi("markDraw", {
+      drawRow: currentDrawRow,
+      result: result
+    });
+
+    currentCoupon = "";
+    currentDrawRow = null;
+
+    // Refresh saved winner information.
+    const status = await callApi("drawStatus");
+
+    confirmedWinnerCoupons = Array.isArray(status.winnerCoupons)
+      ? status.winnerCoupons.map(code => String(code))
+      : confirmedWinnerCoupons;
+
+    if (status.completed) {
+
+      renderCompleted(status.winners);
+
+    } else {
+
+      await drawNext();
+
+    }
+
+  } catch (error) {
+
+    showMessage(error.message, "error");
+
+  } finally {
+
+    setBusy(false);
+
+  }
+
+}
+
+
+document.getElementById("presentButton")
+.addEventListener("click", function() {
+  markParticipant("Present");
+});
+
+document.getElementById("absentButton")
+.addEventListener("click", function() {
+  markParticipant("Absent");
+});
+
+
+// DISPLAY CURRENT COUPON
+
+function renderCurrentCoupon(code, winnerCount) {
+
+  document.getElementById("counter").textContent =
+    `Confirmed Winners: ${winnerCount} / ${TARGET_WINNERS}`;
+
+  const couponBox = document.getElementById("couponBox");
+  couponBox.classList.remove("hidden");
+
+  document.getElementById("decisionButtons")
+    .classList.remove("hidden");
+
+  document.getElementById("completedSection")
+    .classList.add("hidden");
+
+  const codeElement =
+    document.getElementById("couponCode");
+
+  codeElement.textContent = code;
+
+  codeElement.style.animation = "none";
+  void codeElement.offsetWidth;
+  codeElement.style.animation = "reveal .45s ease-out";
+
+  showWinners();
+
+  showMessage(
+    "Coupon selected. Check whether the participant is present.",
+    "info"
+  );
+
+}
+
+
+// DISPLAY ACTUAL CONFIRMED WINNER COUPON NUMBERS
+
+function showWinners() {
+
+  const list = document.getElementById("winnerList");
+  list.replaceChildren();
+
+  for (let i = 0; i < TARGET_WINNERS; i++) {
+
+    const item = document.createElement("div");
+    const couponCode = confirmedWinnerCoupons[i];
+
+    item.className = couponCode
+      ? "winner-code"
+      : "winner-code winner-placeholder";
+
+    item.textContent = couponCode || "----";
+
+    list.appendChild(item);
+
+  }
+
+}
+
+
+// DRAW COMPLETED
+
+function renderCompleted(winnerCount) {
+
+  currentCoupon = "";
+  currentDrawRow = null;
+
+  document.getElementById("counter").textContent =
+    `Confirmed Winners: ${winnerCount} / ${TARGET_WINNERS}`;
+
+  document.getElementById("couponBox").classList.add("hidden");
+
+  document.getElementById("decisionButtons")
+    .classList.add("hidden");
+
+  document.getElementById("completedSection")
+    .classList.remove("hidden");
+
+  showWinners();
+
+  showMessage(
+    "All required winners have been confirmed!",
+    "info"
+  );
+
+}
+
+</script>
+
+</body>
+</html>

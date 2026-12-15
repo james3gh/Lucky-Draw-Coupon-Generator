@@ -1,0 +1,7 @@
+name = "lucky-draw-api"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+
+# Set these using the Cloudflare dashboard or Wrangler.
+[vars]
+ALLOWED_ORIGIN = "https://YOUR-FIREBASE-PROJECT.web.app"
